@@ -34,6 +34,10 @@ def test_parse_frontpage_feed_and_clean_link() -> None:
         "Samsung 2TB NVMe SSD $120",
         "AMD Radeon RX 9070 graphics card $500",
         "Corsair 850W ATX power supply $85",
+        "Beelink SER9 32GB 1TB $599",
+        "GMKtec NucBox K8 Plus 32GB $450",
+        "AMD Ryzen 7 9800X3D $349",
+        "Open-Box ASUS laptop $499 + Free Shipping YMMV",
     ],
 )
 def test_relevant_pc_hardware(title: str) -> None:
@@ -50,7 +54,6 @@ def test_relevant_pc_hardware(title: str) -> None:
         "27-inch monitor $160",
         "Select Micro Center Stores: gaming desktop $999",
         "Gaming laptop $699 In-Store Pickup Only",
-        "Open-Box laptop from $400 YMMV",
     ],
 )
 def test_excludes_unrelated_or_local_only_offers(title: str) -> None:

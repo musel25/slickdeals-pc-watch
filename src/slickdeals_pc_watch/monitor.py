@@ -19,7 +19,8 @@ _PC_HARDWARE = re.compile(
     r"probook|elitebook|latitude|desktop|workstation|mini[ -]?pc|nuc|mac mini|"
     r"mac studio|imac|graphics card|gpu|geforce|radeon|rtx ?[3-9]\d{3}|"
     r"rx ?[5-9]\d{3}|processor|cpu|motherboard|nvme|ssd|ddr[45]|ram|"
-    r"memory|power supply|psu|pc case|computer case|cpu cooler)\b",
+    r"memory|power supply|psu|pc case|computer case|cpu cooler|"
+    r"beelink|gmk(?:tec)?|geekom|minisforum|nucbox|ryzen|intel core)\b",
     re.IGNORECASE,
 )
 _EXCLUDED_PRODUCT = re.compile(
@@ -28,8 +29,8 @@ _EXCLUDED_PRODUCT = re.compile(
     r"memory foam|ram mount)\b",
     re.IGNORECASE,
 )
-_LOCAL_OR_UNCERTAIN = re.compile(
-    r"\b(?:ymmv|open[ -]?box|in[ -]?store (?:pickup )?only|"
+_LOCAL_ONLY = re.compile(
+    r"\b(?:in[ -]?store (?:pickup )?only|"
     r"pickup only|select [\w ]+ stores)\b",
     re.IGNORECASE,
 )
@@ -68,7 +69,7 @@ def parse_feed(raw: bytes) -> list[Deal]:
 def is_candidate(deal: Deal) -> bool:
     if _EXCLUDED_PRODUCT.search(deal.title) or not _PC_HARDWARE.search(deal.title):
         return False
-    return _LOCAL_OR_UNCERTAIN.search(deal.title + " " + deal.description[:400]) is None
+    return _LOCAL_ONLY.search(deal.title + " " + deal.description[:400]) is None
 
 
 def fetch_feed() -> bytes:

@@ -16,3 +16,5 @@ export SLICKDEALS_TELEGRAM_TOKEN="${TGVMAX_TELEGRAM_TOKEN:?}"
 exec 9>"$state_dir/lock"
 flock -n 9 || exit 0
 "$HOME/.local/bin/uv" run --locked slickdeals-pc-watch >> "$state_dir/cron.log" 2>&1
+date -u +%s > "$state_dir/.last-success.$$"
+mv "$state_dir/.last-success.$$" "$state_dir/last-success.txt"

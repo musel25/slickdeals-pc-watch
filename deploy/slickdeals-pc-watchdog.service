@@ -1,0 +1,6 @@
+[Unit]
+Description=Warn when Slickdeals PC checks stop succeeding
+
+[Service]
+Type=oneshot
+ExecStart=/home/ubuntu/slickdeals-pc-watch/scripts/watchdog.sh
